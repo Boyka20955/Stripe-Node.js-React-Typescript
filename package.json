@@ -1,0 +1,27 @@
+{
+  "name": "stripe-checkout-react-ts-node",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace client\" \"tsx watch server/index.ts\"",
+    "build": "npm run build --workspace client && tsc -p server/tsconfig.json",
+    "start": "node dist/server/index.js"
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2",
+    "cors": "^2.8.6",
+    "dotenv": "^16.4.5",
+    "express": "^4.22.2",
+    "stripe": "^17.7.0",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.3"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.0",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.1"
+  }
+}
